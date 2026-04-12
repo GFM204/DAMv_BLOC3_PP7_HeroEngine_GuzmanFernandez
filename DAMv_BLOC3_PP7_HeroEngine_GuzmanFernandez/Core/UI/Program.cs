@@ -8,15 +8,14 @@ namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.UI
     {
         public static void Main()
         {
-            Warrior warrior1 = new Warrior(15, "Dark the Urge", "For Bytecroft! My code compiles on the first try!");
+            Mage mage1 = new Mage("alwin");
+            Mage mage2 = new Mage("alwin", 50);
 
-            Console.WriteLine(warrior1.ToString());
-
-            Mage mage1 = new Mage(200, "Arfe the magician", 1);
-            Console.WriteLine(mage1.ToString());
-
-            Rogue rogue1 = new Rogue(2, "algo the algo", 2);
-            Console.WriteLine(rogue1.ToString());
+            Console.WriteLine(mage1);
+            Console.WriteLine(mage2);
+            mage1.UseAbility(mage1.Abilities[0]);
+            Console.WriteLine(mage1);
+            mage1.DisplayAbilities();
         }
     }
 }
