@@ -11,6 +11,6 @@ The battle usually lasts a short time because the heroes' stats are significantl
 The rounds are fully automatic, but they are clearly displayed and separated to avoid any confusion during the combat flow.
 
 ## Class Diagram
-
+![My image](images/uml.png)
 
 ## Tests
