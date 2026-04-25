@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models.Warrior">
+    <Position X="12" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAACAAAEAAAACAAAEAAAAAAAEAAEgAAAAAA=</HashCode>
+      <FileName>Core\Models\Warrior.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models.Rogue">
+    <Position X="8.5" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAEAAAACAAAEAAAAAAAgAAAAAAAAAA=</HashCode>
+      <FileName>Core\Models\Rogue.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models.Mage">
+    <Position X="5.25" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQQAAAAAAAAEEAAACAAAMIAAAAAgAAAAACAAFAQ=</HashCode>
+      <FileName>Core\Models\Mage.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models.Hero">
+    <Position X="8.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAIAAAAAAADCAAEAAAAAAABEYAAAAABAAAAAAAAEAA=</HashCode>
+      <FileName>Core\Models\Hero.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models.Enemy">
+    <Position X="3" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAAAABCAAEAAAACAAAAIAAAAACAAAEAAAAAAA=</HashCode>
+      <FileName>Core\Models\Enemy.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models.Character">
+    <Position X="6" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAAABCAAAAAAACAQAAIAAAAAAAQAAkAAAAAA=</HashCode>
+      <FileName>Core\Models\Character.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models.Ability">
+    <Position X="1.75" Y="8.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAEAEAAACAAQAAAAIAAAAAAAAAgAAAAA=</HashCode>
+      <FileName>Core\Models\Ability.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models.CombatStats">
+    <Position X="0.75" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAAAAAAQAABAgAAAAAAACAAAAAAAAAgAAAAAAAAACA=</HashCode>
+      <FileName>Core\Models\CombatStats.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Enum Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Enums.HeroClass">
+    <Position X="11.75" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAIAAAA=</HashCode>
+      <FileName>Core\Enums\HeroClass.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Enums.EnemyType">
+    <Position X="8.25" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAEAAAABAAAAAAAAAAAAAAAAAEAAAAA=</HashCode>
+      <FileName>Core\Enums\EnemyType.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Enums.AbilityType">
+    <Position X="3" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAIAAAAgAAAAAAgAgAAA=</HashCode>
+      <FileName>Core\Enums\AbilityType.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Enums.AbilityQuality">
+    <Position X="0.75" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAEAAAAAAABAAAAAAAAAAAkAAAAAAAAAA=</HashCode>
+      <FileName>Core\Enums\AbilityQuality.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
