@@ -1,10 +1,14 @@
-﻿using System;
-using System.IO;
-using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Enums;
+﻿using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Enums;
 using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.UI;
+using System;
+using System.IO;
+using System.Text.Json.Serialization;
 
 namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models
 {
+    [JsonDerivedType(typeof(Mage), typeDiscriminator: "mage")]
+    [JsonDerivedType(typeof(Warrior), typeDiscriminator: "warrior")]
+    [JsonDerivedType(typeof(Rogue), typeDiscriminator: "rogue")]
     public abstract class Hero : Character
     {
 

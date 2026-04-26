@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models
+namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Combat
 {
     public class CombatStats
     {

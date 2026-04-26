@@ -18,7 +18,7 @@ namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models
                 return (BaseAttackPower + (Level * (HiddenBlades / 2))* DamageMult);
             } 
         }
-        public Rogue(string name, int hiddenBlades, int level = 1) : base(name, HeroClass.Rogue, level)
+        public Rogue(string name, int hiddenBlades = 3, int level = 1) : base(name, HeroClass.Rogue, level)
         {
             HiddenBlades = hiddenBlades;
         }

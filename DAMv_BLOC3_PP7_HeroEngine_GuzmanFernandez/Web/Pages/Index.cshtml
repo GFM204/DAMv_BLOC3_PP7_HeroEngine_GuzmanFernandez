@@ -1,0 +1,87 @@
+﻿@page
+@model DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Hero Engine Battle";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">Welcome to Hero Engine</h1>
+    <p class="lead">Manage your heroes, simulate epic combats, and export your data.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 border-primary shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Registered Heroes</h5>
+                <p class="display-2 text-primary">@Model.Engine.Heroes.Count</p>
+                <a asp-page="/Heroes/Heroes" class="btn btn-outline-primary">View Heroes List</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-success shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Recruit New Hero</h5>
+                <p class="card-text text-muted">Create a Warrior, Mage, or Rogue to join your ranks.</p>
+                <div class="mt-4">
+                    <a asp-page="/Heroes/Create" class="btn btn-success">Go to Creator</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-danger shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Combat Engine</h5>
+                <p class="card-text">Current Round: <strong>@Model.Engine.Round</strong></p>
+                <p class="card-text">Fighters: <strong>@Model.Engine.Fighters.Count</strong></p>
+                <a asp-page="/Combat/Combat" class="btn btn-danger">Start/Continue Battle</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="card border-info shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="card-title mb-0">Data & File Management</h5>
+                    <small class="text-muted">Import heroes from JSON or export your current log.</small>
+                </div>
+                <a asp-page="/Files/Files" class="btn btn-info text-white">Manage Files</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.Engine.Heroes.Any())
+{
+    <div class="mt-5">
+        <h3>Recent Heroes</h3>
+        <table class="table table-hover mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Level</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var hero in Model.Engine.Heroes.TakeLast(3).Reverse())
+                {
+                    <tr>
+                        <td>@hero.Name</td>
+                        <td>@hero.Typehero</td>
+                        <td>@hero.Level</td>
+                        <td>
+                            <a asp-page="/Heroes/Detail" asp-route-name="@hero.Name" class="btn btn-sm btn-link">Details</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

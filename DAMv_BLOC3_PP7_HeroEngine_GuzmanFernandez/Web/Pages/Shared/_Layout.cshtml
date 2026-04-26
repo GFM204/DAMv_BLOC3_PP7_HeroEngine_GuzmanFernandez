@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Hero Engine</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" asp-page="/Index">Hero Engine</a>
+            <div class="navbar-nav">
+                <a class="nav-link" asp-page="/Heroes/Index">Heroes</a>
+                <a class="nav-link" asp-page="/Combat">Combat</a>
+                <a class="nav-link" asp-page="/Files">Files</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        @RenderBody()
+    </div>
+</body>
+</html>
