@@ -1,0 +1,56 @@
+﻿@page
+@model DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Web.Pages.Files.FilesModel
+@{
+    ViewData["Title"] = "File Management";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">File Management System</h1>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Heroes & Abilities (JSON)</h5>
+                    <p class="card-text small text-muted">Manage your hero roster and their specific abilities.</p>
+                    <form method="post" asp-page-handler="ExportJson" class="mb-2">
+                        <button class="btn btn-primary w-100">Export JSON</button>
+                    </form>
+                    <hr />
+                    <form method="post" asp-page-handler="Import" enctype="multipart/form-data">
+                        <input asp-for="UploadedFile" type="file" class="form-control form-control-sm mb-2" accept=".json" />
+                        <button class="btn btn-outline-primary btn-sm w-100">Import JSON</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-success">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Combat Statistics (CSV)</h5>
+                    <p class="card-text small text-muted">Summary of damage dealt, most effective heroes, and enemy data.</p>
+                    <form method="post" asp-page-handler="ExportCsv" class="mt-auto">
+                        <button class="btn btn-success w-100">Download Stats (.csv)</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-secondary">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Battle Logs (TXT)</h5>
+                    <p class="card-text small text-muted">Raw record of every attack and action taken during combat.</p>
+                    <form method="post" asp-page-handler="ExportLog" class="mt-auto">
+                        <button class="btn btn-secondary w-100">Download Log (.txt)</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a asp-page="/Index" class="btn btn-link">← Return to Main Menu</a>
+    </div>
+</div>

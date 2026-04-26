@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Combat;
+using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Data;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System.IO;
@@ -12,6 +14,7 @@ builder.Environment.WebRootPath = Path.Combine(builder.Environment.ContentRootPa
 
 // 3. Register Services
 builder.Services.AddSingleton<DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Combat.CombatEngine>();
+builder.Services.AddSingleton<HeroRepository>(new HeroRepository("heroes.json"));
 
 // Configure Razor Pages to look into your /Web/Pages folder
 builder.Services.AddRazorPages()

@@ -1,5 +1,5 @@
 ﻿@page
-@model DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Web.Pages.Create.CreateModel
+@model DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Web.Pages.Heroes.CreateModel
 @{
     ViewData["Title"] = "Create New Hero";
 }
@@ -27,10 +27,6 @@
                 <span asp-validation-for="SelectedClass" class="text-danger"></span>
             </div>
 
-            <div class="form-group mb-3">
-                <label asp-for="ExtraAttribute" class="control-label">Special Info (BattleCry / Hidden Blades)</label>
-                <input asp-for="ExtraAttribute" class="form-control" placeholder="Cry for Warrior, Number for Rogue" />
-            </div>
 
             <div class="form-group">
                 <button type="submit" class="btn btn-primary">Create Hero</button>

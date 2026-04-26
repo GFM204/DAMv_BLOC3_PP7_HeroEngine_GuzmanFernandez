@@ -1,0 +1,37 @@
+﻿@page
+@model DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Web.Pages.Combat.CombatModel
+@{
+    ViewData["Title"] = "Hero Engine Battle";
+}
+
+<h1>Ronda: @Model.Engine.Round</h1>
+
+<div style="display: flex; gap: 20px;">
+    <div>
+        <h3>Héroes</h3>
+        @foreach (var h in Model.Engine.Heroes)
+        {
+            <p>@h.Name (HP: @h.ActualHealth)</p>
+        }
+    </div>
+    <div>
+        <h3>Enemigos</h3>
+        @foreach (var e in Model.Engine.Enemies)
+        {
+            <p>@e.Name (HP: @e.ActualHealth)</p>
+        }
+    </div>
+</div>
+
+<form method="post" asp-page-handler="NextTurn">
+    @Html.AntiForgeryToken() <button type="submit" class="btn btn-primary">Next Turn</button>
+</form>
+
+<hr />
+<h3>Log de Batalla</h3>
+<ul>
+    @foreach (var line in Model.Engine.Log.AsEnumerable().Reverse())
+    {
+        <li>@line</li>
+    }
+</ul>

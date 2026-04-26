@@ -1,4 +1,5 @@
-﻿using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Enums;
+﻿using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Data;
+using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Enums;
 using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models;
 using System;
 using System.Collections.Generic;
@@ -10,22 +11,36 @@ namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Combat
 {
     public class CombatEngine
     {
+        private readonly HeroRepository _repository;
+        public CombatEngine(HeroRepository repository)
+        {
+            _repository = repository;
+            Stats = new CombatStats();
+            Fighters = new List<Character>();
+            Enemies = new List<Enemy>();
+
+            Heroes = _repository.LoadAll().ToList();
+        }
         public bool IsGameOver { get; set; } = false;
+
         public List<Hero> Heroes { get; set; } = new();
         public List<Enemy> Enemies { get; set; } = new();
         public List<Character> Fighters { get; set; } = new();
+
         public int Round { get; set; } = 0;
+        public CombatStats Stats { get; set; }
+
+
         public List<string> Log { get; set; } = new();
         public void AddHero(Hero newHero)
         {
             Heroes.Add(newHero);
             Fighters.Add(newHero);
             Fighters.Sort((a, b) => b.Initiative.CompareTo(a.Initiative));
+            _repository.Add(newHero);
         }
         public void InitializeBattle()
         {
-            Heroes.Add(new Mage("Albiol, the Great", 5));
-            Heroes.Add(new Warrior("Craker, the beast", 2));
             Enemies.Add(new Enemy(EnemyType.MINION));
             Enemies.Add(new Enemy(EnemyType.BOSS));
 
