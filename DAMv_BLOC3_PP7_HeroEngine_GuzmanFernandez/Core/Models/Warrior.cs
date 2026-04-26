@@ -12,16 +12,13 @@ namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models
                 return BaseArmor + (Level * (5));
             } 
         }
-        public string BattleCry { get; set; }
+        public string BattleCry { get; set; } = "For Bytecroft!";
         public override int AttackPower { get
             {
                 return (BaseAttackPower + (Level * 10));
             } 
         }
-        public Warrior(string name, string battleCry, int level = 1) : base(name, HeroClass.Warrior, level)
-        {
-            BattleCry = battleCry;
-        }
+        public Warrior(string name, int level = 1) : base(name, HeroClass.Warrior, level) {     }
         protected override void InitializeStats()
         {
             BaseMaxHealth = 150;

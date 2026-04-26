@@ -1,0 +1,45 @@
+﻿@page
+@model DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Web.Pages.Create.CreateModel
+@{
+    ViewData["Title"] = "Create New Hero";
+}
+<h1>Create New Hero</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label">Hero Name</label>
+                <input asp-for="Name" class="form-control" placeholder="Enter name..." />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="SelectedClass" class="control-label">Class</label>
+                <select asp-for="SelectedClass" class="form-select">
+                    <option value="">-- Select a Class --</option>
+                    <option value="Warrior">Warrior</option>
+                    <option value="Mage">Mage</option>
+                    <option value="Rogue">Rogue</option>
+                </select>
+                <span asp-validation-for="SelectedClass" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ExtraAttribute" class="control-label">Special Info (BattleCry / Hidden Blades)</label>
+                <input asp-for="ExtraAttribute" class="form-control" placeholder="Cry for Warrior, Number for Rogue" />
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Create Hero</button>
+                <a asp-page="/Heroes/Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
