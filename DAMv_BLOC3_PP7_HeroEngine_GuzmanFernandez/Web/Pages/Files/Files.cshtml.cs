@@ -1,4 +1,5 @@
 using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Combat;
+using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Data;
 using DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -12,6 +13,8 @@ namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Web.Pages.Files
         private readonly CombatEngine _engine;
         private readonly CombatStats _stats;
 
+        private readonly CsvStatsWriter _csvWriter = new CsvStatsWriter();
+        public List<CombatResult> RecentMatches { get; set; }
         public FilesModel(CombatEngine engine)
         {
             _engine = engine;
@@ -21,7 +24,10 @@ namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Web.Pages.Files
         [BindProperty]
         public IFormFile UploadedFile { get; set; }
 
-        public void OnGet() { }
+        public void OnGet() 
+        {
+            RecentMatches = _csvWriter.GetLastMatches(10);
+        }
 
         // 1. (JSON)
         public IActionResult OnPostExportJson()
@@ -34,17 +40,16 @@ namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Web.Pages.Files
         // 2. (CSV)
         public IActionResult OnPostExportCsv()
         {
-            var csv = new StringBuilder();
-            csv.AppendLine("Stat,Value");
-            csv.AppendLine($"Total Damage,{_stats.TotalDamageDealt}");
+            string filePath = "combat_stats.csv";
 
-            var bestHero = _stats.GetMostEffectiveHero();
-            csv.AppendLine($"Most Effective Hero,{(bestHero != null ? bestHero.Name : "N/A")}");
+            if (!System.IO.File.Exists(filePath))
+            {
+                return Page();
+            }
 
-            var fastestEnemy = _stats.GetFastestKilledEnemy();
-            csv.AppendLine($"Fastest Killed Enemy,{(fastestEnemy != null ? fastestEnemy.Name : "N/A")}");
+            byte[] fileBytes = System.IO.File.ReadAllBytes(filePath);
 
-            return File(Encoding.UTF8.GetBytes(csv.ToString()), "text/csv", "combat_stats.csv");
+                return File(fileBytes, "text/csv", "historial_combates.csv");
         }
 
         // 3. (TXT)

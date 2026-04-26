@@ -11,7 +11,6 @@ namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Data
         public HeroRepository(string filePath = "heroes.json")
         {
             _filePath = filePath;
-            // Configurem perquè pugui identificar correctament les classes filles (Mage, Warrior, Rogue)
             _options = new JsonSerializerOptions
             {
                 WriteIndented = true,
@@ -26,8 +25,7 @@ namespace DAMv_BLOC3_PP7_HeroEngine_GuzmanFernandez.Core.Data
             try
             {
                 string json = File.ReadAllText(_filePath);
-                // Nota: Per a una deserialització polimòrfica perfecta amb System.Text.Json 
-                // en versions antigues es requereix un Converter, o fer-ho per tipus.
+
                 return JsonSerializer.Deserialize<List<Hero>>(json, _options) ?? new List<Hero>();
             }
             catch
